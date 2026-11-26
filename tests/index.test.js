@@ -11,4 +11,16 @@ describe("testing sayHello.fn", ()=>{
     it("should throw an error if I provide a number", ()=>{
         expect(() => sayHello(12)).toThrow(ERROR_MESSAGES.stringError)
     })
+
+    it("should throw an error if I provide a object value", ()=>{
+        expect(() => sayHello({name: 'Success', address: 'Nigga Zone'})).toThrow(ERROR_MESSAGES.stringError)
+    })
+
+    it("should throw an error if I provide a array value", ()=>{
+        expect(() => sayHello(['Success', 'Nigga Zone'])).toThrow(ERROR_MESSAGES.stringError)
+    })
+
+    it("should throw an error if I provide a boolean value", ()=>{
+        expect(() => sayHello(true)).toThrow(ERROR_MESSAGES.stringError)
+    })
 });
