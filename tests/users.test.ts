@@ -15,5 +15,11 @@ describe("user related fns", () => {
       email: "example@example.com",
       name: "example name",
     })
+
+    expect(newUser).toMatchObject({
+      avatar: "image.jpeg",
+      email: "example@example.com",
+      name: "example name",
+    })
   })
 })
