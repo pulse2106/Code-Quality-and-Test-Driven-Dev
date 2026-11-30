@@ -22,4 +22,19 @@ describe("user related fns", () => {
       name: "example name",
     })
   })
+
+  it("should match the user object", () => {
+
+    const newUser = createUser({
+      avatar: "image.jpeg",
+      email: "example@example.com",
+      name: "example name",
+    });
+
+    expect(newUser).toMatchObject({
+      avatar: "image.jpeg",
+      email: "example@example.com",
+      name: "example name",
+    })
+  })
 })
