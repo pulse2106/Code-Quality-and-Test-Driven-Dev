@@ -1,4 +1,4 @@
-import { User } from "./users";
+import { type User } from "./users.js";
 
 export type Post = {
   id?: number;
@@ -30,10 +30,16 @@ export function createPost(input: CreatePostInput): Post {
   };
 }
 
-export function getPostsByAuthor(posts: Post[], authorID: NonNullable<User["id"]>): Post[] {
+export function getPostsByAuthor(
+  posts: Post[],
+  authorID: NonNullable<User["id"]>
+): Post[] {
   return posts.filter((post) => post.authorID === authorID);
 }
 
-export function countPostsByAuthor(posts: Post[], authorID: NonNullable<User["id"]>): number {
+export function countPostsByAuthor(
+  posts: Post[],
+  authorID: NonNullable<User["id"]>
+): number {
   return getPostsByAuthor(posts, authorID).length;
 }
